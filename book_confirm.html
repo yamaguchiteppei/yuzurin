@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出品内容の確認</title>
+    <link rel="stylesheet" href="style/book_confirm.css">
+</head>
+<body>
+    <h2 class="page-title">出品内容の確認</h2>
+
+    <div class="confirm-box">
+        <p class="message">以下の内容で出品します。内容を確認してください。</p>
+
+        <div class="confirm-item">
+            <label>・教科書名：</label>
+            <span id="bookName">〇〇の基礎（例）</span>
+        </div>
+
+        <div class="confirm-item">
+            <label>・教科書画像：</label>
+            <img src="images/sample_book.jpg" alt="教科書画像" id="bookImage">
+        </div>
+
+        <div class="confirm-item">
+            <label>・譲渡形式：</label>
+            <span id="tradeType">有償（希望価格：1,000円）</span>
+        </div>
+
+        <div class="confirm-item">
+            <label>・使用した学部・学科：</label>
+            <span id="faculty">工学部　応用情報コース</span>
+        </div>
+
+        <div class="buttons">
+            <button class="back-btn" onclick="history.back()">戻る</button>
+            <button class="submit-btn" onclick="submitListing()">出品する</button>
+        </div>
+    </div>
+
+    <script>
+        // ★ 確認後の送信（仮動作）
+        function submitListing() {
+            alert("出品が完了しました！");
+            window.location.href = "book_list.html";
+        }
+    </script>
+</body>
+</html>

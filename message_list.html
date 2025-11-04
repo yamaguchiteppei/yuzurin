@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>メッセージ一覧</title>
+<link rel="stylesheet" href="style/message_list.css">
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const bookItems = document.querySelectorAll(".book-item");
+    const chatName = document.getElementById("chatName");
+    const chatBook = document.getElementById("chatBook");
+    const chatMessages = document.getElementById("chatMessages");
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    bookItems.forEach(item => {
+        item.addEventListener("click", () => {
+            const seller = item.querySelector(".seller-name")?.textContent || "不明";
+            const book = item.querySelector(".book-title")?.textContent || "教科書";
+            chatName.textContent = seller;
+            chatBook.textContent = book;
+            chatMessages.innerHTML = `
+                <div class="message received">${seller} さんとのチャットを開始します。</div>
+            `;
+        });
+    });
+
+    sendBtn.addEventListener("click", () => {
+        const text = messageInput.value.trim();
+        if (text === "") return;
+        const msg = document.createElement("div");
+        msg.className = "message sent";
+        msg.textContent = text;
+        chatMessages.appendChild(msg);
+        messageInput.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+});
+</script>
+</head>
+
+<body>
+<header>
+    <nav class="menu">
+        <button onclick="location.href='book_list.html'">出品</button>
+        <button class="active">メッセージ</button>
+        <button onclick="location.href='login.html'">ログイン</button>
+        <button onclick="location.href='profile.html'">プロフィール</button>
+    </nav>
+</header>
+
+<div class="message-container">
+    <!-- 左側：出品者一覧 -->
+    <div class="book-list">
+        <h2>出品者一覧</h2>
+
+        <div class="book-item">
+            <div class="book-icon blue"></div>
+            <div class="book-info">
+                <p><b class="seller-name">山口 哲平</b></p>
+                <p class="book-title">PBLⅡ用教材</p>
+            </div>
+            <img src="images/pbl_book.jpg" alt="商品写真" class="book-image">
+        </div>
+
+        <div class="book-item">
+            <div class="book-icon beige"></div>
+            <div class="book-info">
+                <p><b class="seller-name">藤原 優里</b></p>
+                <p class="book-title">C言語プログラミング</p>
+            </div>
+            <img src="images/c_lang.jpg" alt="商品写真" class="book-image">
+        </div>
+
+        <div class="book-item">
+            <div class="book-icon green"></div>
+            <div class="book-info">
+                <p><b class="seller-name">鈴木 拓也</b></p>
+                <p class="book-title">線形代数入門</p>
+            </div>
+            <img src="images/linear_algebra.jpg" alt="商品写真" class="book-image">
+        </div>
+    </div>
+
+    <!-- 右側：チャット画面 -->
+    <div class="chat-screen">
+        <div class="chat-header">
+            <h3 id="chatName">選択された出品者</h3>
+            <p id="chatBook" class="chat-book">教科書タイトル</p>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <p class="placeholder">左の出品者を選択してください。</p>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="メッセージを入力...">
+            <button id="sendBtn">送信</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

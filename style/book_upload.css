@@ -1,0 +1,70 @@
+body {
+    font-family: "メイリオ", sans-serif;
+    background-color: #fff;
+    margin: 40px;
+}
+
+.page-title {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.upload-form {
+    width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.required {
+    color: red;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #333;
+    border-radius: 3px;
+}
+
+input[type="file"] {
+    padding: 5px;
+    border: 1px solid #333;
+    border-radius: 3px;
+    background-color: #fafafa;
+}
+
+.options {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: #e87522;
+    color: white;
+    font-size: 18px;
+    padding: 10px 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #cc5f15;
+}

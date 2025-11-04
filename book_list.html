@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教科書一覧</title>
+<link rel="stylesheet" href="style/book_list.css">
+</head>
+<body>
+<header>
+    <nav class="menu">
+        <button class="active">出品一覧</button>
+        <button onclick="location.href='message_list.html'">メッセージ</button>
+        <button onclick="location.href='login.html'">ログイン</button>
+        <button onclick="location.href='profile.html'">プロフィール</button>
+    </nav>
+</header>
+
+<div class="book-container">
+    <!-- 左側：教科書リスト -->
+    <div class="book-list">
+        <h2>教科書一覧</h2>
+
+        <div class="book-item">
+            <div class="book-icon blue"></div>
+            <div class="book-info">
+                <p><b class="book-title">PBLⅡ用教材</b></p>
+                <p class="seller-name">出品者: 山口 哲平</p>
+            </div>
+            <img src="images/pbl_book.jpg" alt="PBLⅡ用教材" class="book-image">
+        </div>
+
+        <div class="book-item">
+            <div class="book-icon beige"></div>
+            <div class="book-info">
+                <p><b class="book-title">C言語プログラミング</b></p>
+                <p class="seller-name">出品者: 藤原 優里</p>
+            </div>
+            <img src="images/c_lang.jpg" alt="C言語プログラミング" class="book-image">
+        </div>
+
+        <div class="book-item">
+            <div class="book-icon green"></div>
+            <div class="book-info">
+                <p><b class="book-title">線形代数入門</b></p>
+                <p class="seller-name">出品者: 鈴木 拓也</p>
+            </div>
+            <img src="images/linear_algebra.jpg" alt="線形代数入門" class="book-image">
+        </div>
+    </div>
+
+    <!-- 右側：詳細または出品ボタン -->
+    <div class="book-detail">
+        <h3>出品教科書の詳細</h3>
+        <p>左の一覧から教科書を選択すると詳細が表示されます。</p>
+        <button class="add-btn" onclick="location.href='book_register.html'">＋ 新規出品</button>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll(".book-item").forEach(item => {
+    item.addEventListener("click", () => {
+        const title = item.querySelector(".book-title").textContent;
+        const seller = item.querySelector(".seller-name").textContent;
+        document.querySelector(".book-detail").innerHTML = `
+            <h3>${title}</h3>
+            <p>${seller}</p>
+            <p>この教科書に関する説明や購入希望ボタンをここに表示します。</p>
+            <button class="message-btn" onclick="location.href='message_list.html'">出品者にメッセージ</button>
+        `;
+    });
+});
+</script>
+</body>
+</html>

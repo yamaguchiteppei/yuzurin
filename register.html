@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新規登録</title>
+    <link rel="stylesheet" href="style/register.css">
+    <script defer src="script/register.js"></script>
+</head>
+
+<body>
+    <div class="register-container">
+        <a href="login.html" class="login-link">＜ログインへ</a>
+        <h2>新規登録</h2>
+
+        <form id="registerForm" action="register_process.php" method="post">
+            <!-- ユーザー名 -->
+            <div class="form-group">
+                <label for="username">愛媛大学ユーザー名</label>
+                <input type="text" id="username" name="username" placeholder="例）k484yama" required>
+                <span class="domain">@mails.cc.ehime-u.ac.jp</span>
+            </div>
+
+            <!-- パスワード -->
+            <div class="form-group password-toggle">
+                <label for="password">パスワード</label>
+                <input type="password" id="password" name="password" placeholder="8文字以上" required>
+                <span class="toggle-icon" onclick="togglePassword('password', this)"></span>
+            </div>
+
+            <!-- パスワード確認 -->
+            <div class="form-group password-toggle">
+                <label for="password_confirm">パスワード（確認）</label>
+                <input type="password" id="password_confirm" name="password_confirm" required>
+                <span class="toggle-icon" onclick="togglePassword('password_confirm', this)"></span>
+            </div>
+
+            <!-- 送信ボタン -->
+            <button type="submit">登録メールを送信</button>
+        </form>
+    </div>
+</body>
+</html>
